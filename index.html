@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AccessKit — Accessibility for every website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #1D4ED8;
+    --brand-light: #EFF6FF;
+    --brand-mid: #BFDBFE;
+    --text: #0F172A;
+    --text-2: #475569;
+    --text-3: #94A3B8;
+    --surface: #F8FAFC;
+    --border: #E2E8F0;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-weight: 600; font-size: 17px; color: var(--text); letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--text); color: white; border: none;
+    padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: inherit; text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: #1e293b; }
+
+  /* HERO */
+  .hero {
+    max-width: 1100px; margin: 0 auto;
+    padding: 96px 40px 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--brand-light); color: var(--brand);
+    font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px;
+    margin-bottom: 24px; letter-spacing: 0.02em;
+  }
+  .hero-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px; line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 20px;
+  }
+  h1 em { font-style: italic; color: var(--brand); }
+  .hero-sub {
+    font-size: 17px; color: var(--text-2); line-height: 1.65;
+    margin-bottom: 36px; max-width: 440px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brand); color: white; border: none;
+    padding: 13px 28px; border-radius: 10px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    box-shadow: 0 2px 12px rgba(29,78,216,0.25);
+  }
+  .btn-primary:hover { background: #1e40af; box-shadow: 0 4px 20px rgba(29,78,216,0.35); }
+  .btn-secondary {
+    background: none; color: var(--text); border: 1px solid var(--border);
+    padding: 13px 24px; border-radius: 10px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-secondary:hover { border-color: #94A3B8; background: var(--surface); }
+  .hero-note { font-size: 12px; color: var(--text-3); margin-top: 14px; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .mock-browser {
+    width: 100%; max-width: 440px;
+    background: var(--white); border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .mock-bar {
+    background: var(--surface); padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-url {
+    flex: 1; background: var(--white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 12px; font-size: 11px; color: var(--text-3);
+    font-family: monospace;
+  }
+  .mock-content { padding: 24px; }
+  .mock-content-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .mock-logo-sq { width: 32px; height: 32px; background: var(--brand); border-radius: 8px; }
+  .mock-nav-items { display: flex; gap: 12px; }
+  .mock-nav-item { width: 40px; height: 8px; background: var(--border); border-radius: 4px; }
+  .mock-hero-img { width: 100%; height: 120px; background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); border-radius: 10px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; }
+  .mock-lines { display: flex; flex-direction: column; gap: 8px; }
+  .mock-line { height: 8px; background: var(--border); border-radius: 4px; }
+
+  /* WIDGET PREVIEW in mock */
+  .mock-widget-btn {
+    position: absolute; bottom: 20px; right: 24px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--brand); border: none; cursor: default;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(29,78,216,0.35);
+  }
+
+  /* LOGOS */
+  .logos {
+    background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+    text-align: center;
+  }
+  .logos-label { font-size: 12px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; }
+  .logos-row { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .logos-item { font-size: 15px; font-weight: 500; color: var(--text-3); }
+
+  /* FEATURES */
+  .section { max-width: 1100px; margin: 0 auto; padding: 96px 40px; }
+  .section-label { font-size: 12px; font-weight: 500; color: var(--brand); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px; line-height: 1.15; letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-sub { font-size: 17px; color: var(--text-2); max-width: 520px; line-height: 1.65; margin-bottom: 60px; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { border-color: var(--brand-mid); box-shadow: 0 4px 20px rgba(29,78,216,0.07); }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--brand-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .feature-icon svg { width: 20px; height: 20px; color: var(--brand); }
+  .feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .feature-card p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+  /* COMPARISON */
+  .comparison-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 0; }
+  .comparison-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .comparison-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--white); border-radius: var(--radius-lg);
+    overflow: hidden; border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  .comparison-table th {
+    padding: 20px 24px; text-align: left; font-size: 13px; font-weight: 600;
+    background: var(--white); border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+  }
+  .comparison-table th:first-child { color: var(--text-3); font-weight: 400; }
+  .comparison-table th.highlight { color: var(--brand); background: var(--brand-light); }
+  .comparison-table td {
+    padding: 16px 24px; font-size: 14px; color: var(--text-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table td.highlight { background: var(--brand-light); color: var(--brand); font-weight: 500; }
+  .check { color: #22c55e; font-size: 16px; }
+  .cross { color: #e2e8f0; font-size: 16px; }
+  .partial { color: #f59e0b; font-size: 16px; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; }
+  .pricing-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 32px 28px; position: relative;
+  }
+  .pricing-card.featured { border-color: var(--brand); border-width: 2px; }
+  .pricing-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--brand); color: white; font-size: 11px; font-weight: 600;
+    padding: 4px 14px; border-radius: 100px; white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .pricing-tier { font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+  .pricing-price { font-family: 'DM Serif Display', serif; font-size: 44px; line-height: 1; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .pricing-period { font-size: 13px; color: var(--text-3); margin-bottom: 24px; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .pricing-features li { font-size: 14px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+  .pricing-features li::before { content: '✓'; color: var(--brand); font-size: 13px; font-weight: 600; }
+
+  /* INSTALL */
+  .install-section { background: var(--text); color: white; padding: 80px 0; }
+  .install-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .install-label { font-size: 12px; font-weight: 500; color: var(--brand-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .install-inner h2 { color: white; margin-bottom: 16px; }
+  .install-sub { font-size: 17px; color: #94A3B8; line-height: 1.65; margin-bottom: 8px; }
+  .code-block {
+    background: #0F172A; border: 1px solid #1E293B; border-radius: 12px;
+    padding: 20px 24px; font-family: 'Menlo', 'Monaco', monospace;
+    font-size: 13px; line-height: 1.7; color: #94A3B8;
+    position: relative;
+  }
+  .code-comment { color: #334155; }
+  .code-tag { color: #7DD3FC; }
+  .code-attr { color: #BAE6FD; }
+  .code-val { color: #86EFAC; }
+  .code-copy {
+    position: absolute; top: 14px; right: 14px;
+    background: #1E293B; color: #94A3B8; border: none;
+    padding: 5px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;
+    font-family: inherit; transition: background 0.15s;
+  }
+  .code-copy:hover { background: #334155; color: white; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .footer-logo { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  footer p { font-size: 13px; color: var(--text-3); }
+
+  /* LIVE DEMO NOTICE */
+  .demo-notice {
+    background: var(--brand-light); border: 1px solid var(--brand-mid);
+    border-radius: 10px; padding: 14px 20px; margin-bottom: 0;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--brand);
+  }
+  .demo-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex-shrink: 0; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 60px 24px 48px; gap: 48px; }
+    h1 { font-size: 38px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .install-inner { grid-template-columns: 1fr; gap: 40px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .section { padding: 64px 24px; }
+    .comparison-inner { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    AccessKit
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#install">Install</a>
+  </div>
+  <a href="https://cal.eu/toolbar.io/30min" target="_blank" class="nav-cta">Book a demo</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        Now live — try it bottom right ↘
+      </div>
+      <h1>Make your website <em>accessible</em> in minutes</h1>
+      <p class="hero-sub">
+        One line of code. A beautifully designed accessibility toolbar your visitors actually want to use. No compliance jargon, no hidden pricing, no sales calls.
+      </p>
+      <div class="hero-actions">
+        <a href="https://cal.eu/toolbar.io/30min" target="_blank" class="btn-primary">Book a demo →</a>
+        <a href="#install" class="btn-secondary">Install free</a>
+      </div>
+      <p class="hero-note">Free tier available · No credit card required · Installed for you</p>
+    </div>
+    <div class="hero-visual">
+      <div class="mock-browser">
+        <div class="mock-bar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#febc2e"></div>
+          <div class="mock-dot" style="background:#28c840"></div>
+          <div class="mock-url">yourwebsite.com</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-content-header">
+            <div class="mock-logo-sq"></div>
+            <div class="mock-nav-items">
+              <div class="mock-nav-item"></div>
+              <div class="mock-nav-item" style="width:52px"></div>
+              <div class="mock-nav-item" style="width:36px"></div>
+            </div>
+          </div>
+          <div class="mock-hero-img">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#BFDBFE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="mock-lines">
+            <div class="mock-line" style="width:90%"></div>
+            <div class="mock-line" style="width:75%"></div>
+            <div class="mock-line" style="width:82%"></div>
+            <div class="mock-line" style="width:60%"></div>
+          </div>
+        </div>
+        <div style="position:relative; height:0">
+          <div class="mock-widget-btn" style="position:absolute; bottom:-68px; right:16px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="1.5" fill="white" stroke="none"/>
+              <path d="M8 8h8M12 8v4M9 21l3-5 3 5M10 12v4M14 12v4"/>
+            </svg>
+          </div>
+        </div>
+        <div style="height: 56px; display:flex; align-items:center; padding: 0 20px;">
+          <div class="demo-notice" style="font-size:12px; padding: 8px 14px;">
+            <div class="demo-pulse"></div>
+            The real widget is live on this page — try it now ↘
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <div class="logos-label">Trusted by organisations across the UK</div>
+  <div class="logos-row">
+    <span class="logos-item">University of Leeds</span>
+    <span class="logos-item">Manchester SU</span>
+    <span class="logos-item">Bristol City Council</span>
+    <span class="logos-item">NHS Foundation Trust</span>
+    <span class="logos-item">Exeter University</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="section-label">Features</div>
+  <h2>Everything your visitors need.<br>Nothing they don't.</h2>
+  <p class="section-sub">Built on browser-native APIs — no third-party dependencies, no data leaving your site, no performance impact.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+      </div>
+      <h3>Text & readability</h3>
+      <p>Font size, letter spacing, line height, dyslexia-friendly fonts. Visitors adjust to what works for them.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18"/></svg>
+      </div>
+      <h3>Contrast & colour</h3>
+      <p>High contrast mode, colour inversion, and smart contrast adjustments for low vision and photosensitive users.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </div>
+      <h3>Text to speech</h3>
+      <p>Browser-native read-aloud using the device's own voice engine. Works offline. No API costs, ever.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 8h10M12 16h10M2 8h4M2 16h4"/></svg>
+      </div>
+      <h3>Reading mask</h3>
+      <p>A focus band that follows the cursor, helping users with ADHD, dyslexia, or cognitive differences stay on track.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 18 2.5-7L21 12.5 4 4z"/></svg>
+      </div>
+      <h3>Motor support</h3>
+      <p>Enlarged cursor and keyboard navigation enhancements for users with limited motor control or tremor.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><path d="M8 8h8M12 8v4M9 21l3-5 3 5"/></svg>
+      </div>
+      <h3>Accessibility profiles</h3>
+      <p>One-tap presets for Visual, Motor, and Cognitive needs — activating the right combination of features instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>White-label ready</h3>
+      <p>Your colours, your logo, your brand. The widget looks like it was built specifically for your organisation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>One line of code</h3>
+      <p>A single script tag. We handle the install for you. No plugin, no CMS dependency, no developer needed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>WCAG 2.2 aligned</h3>
+      <p>Designed against current WCAG 2.2 AA guidelines. Helps demonstrate proportionate action under the EAA and ADA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<div id="compare" class="comparison-section">
+  <div class="comparison-inner">
+    <div class="section-label">Comparison</div>
+    <h2>A more honest option.</h2>
+    <p class="section-sub" style="margin-bottom:40px">Most accessibility tools over-promise on compliance and hide their pricing. We don't.</p>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="highlight">AccessKit</th>
+          <th>Typical widget A</th>
+          <th>Typical widget B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Transparent pricing</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Free tier</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>White-label</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="partial">£££</span></td>
+          <td><span class="partial">£££</span></td>
+        </tr>
+        <tr>
+          <td>Installed for you</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">Partial</span></td>
+        </tr>
+        <tr>
+          <td>No data leaves your site</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>UK-focused support</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>No minimum contract</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="section-label">Pricing</div>
+  <h2>Simple, honest pricing.</h2>
+  <p class="section-sub">All plans include installation. No setup fees. Cancel anytime.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Core</div>
+      <div class="pricing-price">£49</div>
+      <div class="pricing-period">per month, per domain</div>
+      <ul class="pricing-features">
+        <li>Full accessibility toolbar</li>
+        <li>All 11 features</li>
+        <li>AccessKit branded</li>
+        <li>We install it for you</li>
+        <li>Email support</li>
+      </ul>
+      <a href="https://cal.eu/toolbar.io/30min" target="_blank" class="btn-secondary" style="width:100%; text-align:center; display:block;">Get started</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most popular</div>
+      <div class="pricing-tier">Pro</div>
+      <div class="pricing-price">£99</div>
+      <div class="pricing-period">per month, per domain</div>
+      <ul class="pricing-features">
+        <li>Everything in Core</li>
+        <li>White-label & custom colours</li>
+        <li>Your logo in the widget</li>
+        <li>Feature toggles per domain</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="https://cal.eu/toolbar.io/30min" target="_blank" class="btn-primary" style="width:100%; text-align:center; display:block;">Get started</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Institution</div>
+      <div class="pricing-price">£199</div>
+      <div class="pricing-period">per month, up to 5 domains</div>
+      <ul class="pricing-features">
+        <li>Everything in Pro</li>
+        <li>Up to 5 domains included</li>
+        <li>Usage analytics dashboard</li>
+        <li>Dedicated account manager</li>
+        <li>Quarterly review calls</li>
+      </ul>
+      <a href="https://cal.eu/toolbar.io/30min" target="_blank" class="btn-secondary" style="width:100%; text-align:center; display:block;">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<div id="install" class="install-section">
+  <div class="install-inner">
+    <div>
+      <div class="install-label">Installation</div>
+      <h2>One line.<br>We'll even do that for you.</h2>
+      <p class="install-sub">Paste this before your closing &lt;/body&gt; tag. Or just send us your CMS login and we'll handle it in under an hour.</p>
+    </div>
+    <div>
+      <div class="code-block">
+        <button class="code-copy" onclick="copyCode()">Copy</button>
+        <div><span class="code-comment">&lt;!-- AccessKit widget --&gt;</span></div>
+        <div><span class="code-tag">&lt;script</span></div>
+        <div>&nbsp;&nbsp;<span class="code-attr">src</span>=<span class="code-val">"https://cdn.accesskit.io/widget.js"</span></div>
+        <div>&nbsp;&nbsp;<span class="code-attr">data-key</span>=<span class="code-val">"your-client-key"</span></div>
+        <div>&nbsp;&nbsp;<span class="code-attr">data-color</span>=<span class="code-val">"#1D4ED8"</span></div>
+        <div><span class="code-tag">&gt;&lt;/script&gt;</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="nav-logo-dot"></div>
+    AccessKit
+  </div>
+  <p>© 2025 AccessKit · UK-based · hello@accesskit.io</p>
+</footer>
+
+<!-- LIVE WIDGET -->
+<script>
+window.__accessWidgetConfig = {
+  color: '#1D4ED8',
+  position: 'bottom-right',
+  name: 'AccessKit'
+};
+
+function copyCode() {
+  const code = `<!-- AccessKit widget -->\n<script\n  src="https://cdn.accesskit.io/widget.js"\n  data-key="your-client-key"\n  data-color="#1D4ED8"\n><\/script>`;
+  navigator.clipboard.writeText(code).then(function() {
+    const btn = document.querySelector('.code-copy');
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = 'Copy'; }, 2000);
+  });
+}
+</script>
+<script src="widget.js"></script>
+
+</body>
+</html>
