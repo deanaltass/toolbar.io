@@ -5,7 +5,7 @@
   const brandColor = CONFIG.color || '#2563EB';
   const position = CONFIG.position || 'bottom-right';
   const logo = CONFIG.logo || null;
-  const clientName = CONFIG.name || 'Accessibility';
+  const clientName = CONFIG.name || '';
 
   const STATE = {
     open: false,
@@ -37,7 +37,7 @@
   const css = `
     #aw-root * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', sans-serif; }
     #aw-trigger {
-      position: fixed; ${pos} z-index: 999998;
+      position: fixed; ${pos} z-index: 2147483647;
       width: 52px; height: 52px; border-radius: 50%;
       background: ${brandColor}; border: none; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
@@ -226,7 +226,7 @@
       </button>
       <div id="aw-panel" role="dialog" aria-label="Accessibility settings" aria-modal="true">
         <div id="aw-panel-header">
-          <span id="aw-panel-title">${clientName} Accessibility</span>
+          <span id="aw-panel-title">${clientName ? clientName + ' ' : ''}Accessibility</span>
           <button id="aw-close" aria-label="Close accessibility menu">
             ${ICONS.close}
           </button>
